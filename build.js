@@ -1,0 +1,33 @@
+// Builds single-file apps into release/. Usage: npm run build [-- share|personal]
+// The two editions have different names, so Windows keeps their saved games apart.
+// Neither one contains anybody's games: those live in each person's own app data folder.
+const { build, Platform, Arch } = require('electron-builder');
+
+const EDITIONS = {
+  share: { name: 'free-game-claimer', productName: 'Free Game Claimer' },
+  personal: { name: 'free-game-claimer-personal', productName: 'Free Game Claimer Personal' },
+};
+
+async function main() {
+  const only = process.argv[2];
+  if (only && !EDITIONS[only]) throw new Error(`Unknown edition "${only}". Use: ${Object.keys(EDITIONS).join(', ')}`);
+  for (const [id, edition] of Object.entries(EDITIONS)) {
+    if (only && only !== id) continue;
+    await build({
+      targets: Platform.WINDOWS.createTarget('portable', Arch.x64),
+      publish: 'never',
+      config: {
+        appId: `local.${edition.name}`,
+        productName: edition.productName,
+        extraMetadata: edition,
+        directories: { output: `release/${id}` },
+        files: ['*.js', '!build.js', 'ui/**/*', 'package.json'],
+        electronLanguages: ['en-US'],
+        win: { icon: 'ui/icon.ico' },
+        portable: { artifactName: `${edition.productName}.exe` },
+      },
+    });
+  }
+}
+
+main().catch((err) => { console.error(err); process.exitCode = 1; });

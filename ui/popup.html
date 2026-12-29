@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://*.epicgames.com https://*.unrealengine.com https://*.gog-statics.com https://www.gamerpower.com https://*.steamstatic.com">
+<meta name="color-scheme" content="light dark">
+<title>New free game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+<div class="note" id="note">
+  <img class="art" id="art" alt="">
+  <button id="close" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M3 3l6 6m0-6l-6 6"/></svg></button>
+  <div class="body">
+    <h1 id="title"></h1>
+    <p id="when"></p>
+    <div class="actions">
+      <button id="details">Details</button>
+      <button class="primary" id="get">Get it on Epic</button>
+    </div>
+  </div>
+</div>
+<script src="common.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

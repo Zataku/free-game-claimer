@@ -1,0 +1,17 @@
+{
+  "name": "free-game-claimer",
+  "productName": "Free Game Claimer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shows free game giveaways from Epic, Steam, GOG and more, with pop-ups and a calendar.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
