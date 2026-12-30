@@ -21,9 +21,9 @@ async function main() {
         productName: edition.productName,
         extraMetadata: edition,
         directories: { output: `release/${id}` },
-        files: ['*.js', '!build.js', 'ui/**/*', 'package.json'],
+        files: ['src/**/*', 'package.json'],
         electronLanguages: ['en-US'],
-        win: { icon: 'ui/icon.ico' },
+        win: { icon: 'src/ui/icon.ico' },
         portable: { artifactName: `${edition.productName}.exe` },
       },
     });

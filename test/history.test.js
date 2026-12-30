@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { norm, parseHistory, mergeFeed, matchOwned, recordSeen, logEntries } = require('../history');
+const { norm, parseHistory, mergeFeed, matchOwned, recordSeen, logEntries } = require('../src/history');
 
 const row = (freeDate, gameTitle, platform = '', epicStoreLink = 'https://store.epicgames.com/en-US/p/x') => ({ freeDate, gameTitle, platform, epicStoreLink });
 

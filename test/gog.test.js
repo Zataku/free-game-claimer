@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { parseCatalog, parseGamerPower, fetchGog } = require('../gog');
+const { parseCatalog, parseGamerPower, fetchGog } = require('../src/stores/gog');
 
 const product = (over = {}) => ({ id: '1', title: 'Paid Game', storeLink: 'https://www.gog.com/en/game/paid_game', price: { baseMoney: { amount: '19.99' }, finalMoney: { amount: '0.00' } }, ...over });
 const listed = (over = {}) => ({ id: 7, title: 'Paid Game (GOG) Giveaway', platforms: 'PC, GOG, DRM-Free', status: 'Active', end_date: '2026-12-31 23:59:00', image: 'https://www.gamerpower.com/a.jpg', open_giveaway_url: 'https://www.gamerpower.com/open/x', ...over });

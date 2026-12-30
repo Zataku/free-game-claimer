@@ -2,10 +2,10 @@ const { app, BrowserWindow, Tray, Menu, ipcMain, nativeImage, nativeTheme, net, 
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { fetchGames } = require('./epic');
-const { fetchGog } = require('./gog');
-const { fetchSteam } = require('./steam');
-const { combine, fetchItad } = require('./itad');
+const { fetchGames } = require('./stores/epic');
+const { fetchGog } = require('./stores/gog');
+const { fetchSteam } = require('./stores/steam');
+const { combine, fetchItad } = require('./stores/itad');
 const { norm, mergeFeed, matchOwned, recordSeen, logEntries, fetchHistory } = require('./history');
 
 const FROSTED = Number(os.release().split('.')[2]) >= 22621;
@@ -18,11 +18,11 @@ const ORDERS_PAGE = 'https://www.epicgames.com/account/transactions';
 const ICON = path.join(__dirname, 'ui', 'icon.png');
 const LOGIN_ITEM = app.isPackaged
   ? { path: process.env.PORTABLE_EXECUTABLE_FILE || process.execPath, args: ['--hidden'] }
-  : { path: process.execPath, args: [`"${__dirname}"`, '--hidden'] };
+  : { path: process.execPath, args: [`"${app.getAppPath()}"`, '--hidden'] };
 
 // Run from its folder, the app keeps saved games beside it. The single .exe unpacks to a
 // temporary place each time, so it uses the normal per-person Windows app folder instead.
-if (!app.isPackaged) app.setPath('userData', path.join(__dirname, 'data'));
+if (!app.isPackaged) app.setPath('userData', path.join(app.getAppPath(), 'data'));
 
 let firstRun = false; // the walkthrough introduces the first games, so they need no pop-up
 let mainWindow = null;

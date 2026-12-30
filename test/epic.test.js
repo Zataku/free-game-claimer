@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { parseFeed } = require('../epic');
+const { parseFeed } = require('../src/stores/epic');
 
 const promo = (start, end, pct = 0) => [{ promotionalOffers: [{ startDate: start, endDate: end, discountSetting: { discountPercentage: pct } }] }];
 const feed = (...elements) => ({ data: { Catalog: { searchStore: { elements } } } });

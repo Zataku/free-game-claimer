@@ -2,9 +2,9 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { parseFeed, combine } = require('../itad');
+const { parseFeed, combine } = require('../src/stores/itad');
 
-const sample = parseFeed(fs.readFileSync(path.join(__dirname, 'itad-sample.rss'), 'utf8'));
+const sample = parseFeed(fs.readFileSync(path.join(__dirname, 'itad-feed.rss'), 'utf8'));
 const titles = sample.map((g) => g.title);
 const item = (name, link, extra = '') => `<rss><item><guid>https://isthereanydeal.com/giveaways/1/</guid><title>${name}</title><![CDATA[<a href="https://isthereanydeal.com/game/x/info/">${name}</a> ${extra} | <a href=${link}>go to giveaway</a>]]></item></rss>`;
 

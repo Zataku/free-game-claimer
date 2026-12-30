@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { parseSearch, parseApp, fetchSteam } = require('../steam');
+const { parseSearch, parseApp, fetchSteam } = require('../src/stores/steam');
 
 const row = (id, discount) => `<a href="x" data-ds-appid="${id}"><div data-discount="${discount}"></div></a>`;
 const app = (over = {}) => ({ 5: { success: true, data: { type: 'game', name: 'Paid Game', price_overview: { initial: 1999, discount_percent: 100 }, header_image: 'h.jpg', ...over } } });

@@ -3,6 +3,8 @@
 A Windows app that shows which paid games are currently free to keep, announces new ones with a pop-up,
 and keeps a colour-coded calendar of giveaways. It opens the store page; you place the free order yourself.
 
+![The calendar, coloured by store](docs/calendar.png)
+
 ## How to use it
 
 The app shows a one-minute walkthrough the first time it opens. Replay it from **Settings > Start walkthrough**.
@@ -26,6 +28,23 @@ npm run build -- personal
 
 The `share` and `personal` editions are the same app under different names, so their saved games stay separate.
 Neither contains any saved games.
+
+Building needs Windows and Node.js 22 or later. If `npm start` says Electron is missing, run
+`node node_modules/electron/install.js` once.
+
+## What's where
+
+| Path | What it does |
+|---|---|
+| `src/main.js` | Starts the app: checks, tray icon, windows, saved data |
+| `src/preload.js` | The only link between the windows and the rest of the app |
+| `src/history.js` | Calendar history and matching your order history to giveaways |
+| `src/stores/` | One file per source of free games |
+| `src/ui/` | The main window, pop-up, walkthrough and styles |
+| `scripts/build.js` | Builds the two single-file `.exe` editions |
+| `test/` | Automated tests, with a saved copy of a real feed |
+
+To add a store, write a file in `src/stores/` like `steam.js` and list it in `EXTRA_STORES` in `src/main.js`.
 
 ## Where the data comes from
 
