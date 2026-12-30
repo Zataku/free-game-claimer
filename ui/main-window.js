@@ -124,6 +124,7 @@ function update(s) {
     setTimeout(startTour, 600);
   }
 }
+watcher.onShowNow(() => { if (!$('tour').open) showView('now'); });
 watcher.onState(update);
 // tour.js loads after this file, so wait until everything is in place.
 addEventListener('DOMContentLoaded', () => watcher.getState().then(update));

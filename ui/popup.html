@@ -9,16 +9,11 @@
 </head>
 <body class="popup">
 <div class="note" id="note">
-  <img class="art" id="art" alt="">
-  <button id="close" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M3 3l6 6m0-6l-6 6"/></svg></button>
-  <div class="body">
-    <h1 id="title"></h1>
-    <p id="when"></p>
-    <div class="actions">
-      <button id="details">Details</button>
-      <button class="primary" id="get">Get it on Epic</button>
-    </div>
-  </div>
+  <button id="open">
+    <img id="art" src="icon.png" alt="">
+    <span><b id="title"></b><small id="when"></small></span>
+  </button>
+  <button id="close" aria-label="Dismiss"><svg viewBox="0 0 12 12"><path d="M3 3l6 6m0-6l-6 6"/></svg></button>
 </div>
 <script src="common.js"></script>
 <script src="popup.js"></script>

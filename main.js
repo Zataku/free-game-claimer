@@ -206,13 +206,13 @@ function showMain() {
 
 function showPopup(games) {
   popup?.destroy();
-  const width = 404; // includes room for the card's shadow
-  const height = 356;
+  const width = 336; // includes room for the card's shadow
+  const height = 104;
   const area = screen.getPrimaryDisplay().workArea;
   const win = new BrowserWindow({
     width, height,
     x: area.x + area.width - width,
-    y: area.y,
+    y: area.y + area.height - height,
     frame: false, resizable: false, show: false, skipTaskbar: true, alwaysOnTop: true,
     transparent: true, hasShadow: false,
     title: 'New free game', icon: ICON, webPreferences,
@@ -230,7 +230,11 @@ function showPopup(games) {
 // ---------- actions from the windows ----------
 ipcMain.handle('get-state', () => view());
 ipcMain.handle('refresh', () => check());
-ipcMain.handle('open-main', () => { popup?.close(); showMain(); });
+ipcMain.handle('open-main', () => {
+  popup?.close();
+  showMain();
+  mainWindow.webContents.send('show-now'); // a window that is still loading starts there anyway
+});
 ipcMain.handle('window-action', (_e, action) => {
   if (!mainWindow) return;
   if (action === 'close') mainWindow.close();

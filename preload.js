@@ -3,6 +3,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('watcher', {
   getState: () => ipcRenderer.invoke('get-state'),
   onState: (fn) => ipcRenderer.on('state', (_e, s) => fn(s)),
+  onShowNow: (fn) => ipcRenderer.on('show-now', () => fn()),
   onShown: (fn) => ipcRenderer.on('shown', () => fn()),
   windowAction: (action) => ipcRenderer.invoke('window-action', action),
   refresh: () => ipcRenderer.invoke('refresh'),
