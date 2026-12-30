@@ -3,6 +3,13 @@
 A Windows app that shows which paid games are currently free to keep, announces new ones with a pop-up,
 and keeps a colour-coded calendar of giveaways. It opens the store page; you place the free order yourself.
 
+### [⬇ Download for Windows](https://github.com/Zataku/free-game-claimer/releases/latest/download/Free-Game-Claimer.exe)
+
+One file, about 100 MB, nothing to install. Open it and the walkthrough shows you around.
+
+Windows may warn about an unknown publisher, because the app isn't signed with a paid certificate. If you trust this
+page, choose **More info**, then **Run anyway**.
+
 ![The calendar, coloured by store](docs/calendar.png)
 
 ## How to use it
