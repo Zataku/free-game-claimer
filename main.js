@@ -24,6 +24,7 @@ const LOGIN_ITEM = app.isPackaged
 // temporary place each time, so it uses the normal per-person Windows app folder instead.
 if (!app.isPackaged) app.setPath('userData', path.join(__dirname, 'data'));
 
+let firstRun = false; // the walkthrough introduces the first games, so they need no pop-up
 let mainWindow = null;
 let popup = null;
 let tray = null;
@@ -31,7 +32,7 @@ let timer = null;
 let checking = null;
 let state = { current: [], upcoming: [], checkedAt: null, error: null }; // Epic
 const extra = { gog: { games: [], error: null }, steam: { games: [], error: null }, more: { games: [], error: null } };
-let saved = { owned: {}, notified: {}, log: {}, autoOpen: true, gog: true, steam: true, more: true, luna: true }; // owned is keyed by simplified title
+let saved = { owned: {}, notified: {}, log: {}, autoOpen: true, gog: true, steam: true, more: true, luna: true, toured: false }; // owned is keyed by simplified title
 let history = { at: 0, games: [] };
 
 // ---------- saved data ----------
@@ -120,12 +121,13 @@ async function runCheck() {
     // Record first, so a game is announced and opened only once whatever happens next.
     for (const g of fresh) saved.notified[g.key] = Date.now();
     save();
-    showPopup(fresh);
-    if (saved.autoOpen) {
+    if (!firstRun) showPopup(fresh);
+    if (saved.autoOpen && !firstRun) {
       for (const g of fresh) shell.openExternal(g.url).catch((err) => console.error('Could not open the store page:', err.message));
     }
   }
   schedule();
+  if (!state.error) firstRun = false;
   await historyDone;
 }
 
@@ -160,7 +162,7 @@ function view() {
     calendar: calendar().map((g) => ({ ...g, owned: isOwned(g) })),
     more: more().map((g) => ({ ...g, claimed: isOwned(g) })),
     storeErrors: extrasOn().map((s) => s.error).filter(Boolean),
-    settings: { autoOpen: saved.autoOpen, gog: saved.gog, steam: saved.steam, more: saved.more, luna: saved.luna },
+    settings: { autoOpen: saved.autoOpen, gog: saved.gog, steam: saved.steam, more: saved.more, luna: saved.luna, toured: saved.toured },
     autostart: app.getLoginItemSettings(LOGIN_ITEM).openAtLogin,
   };
 }
@@ -264,7 +266,7 @@ ipcMain.handle('import-orders', (_e, text) => {
   return { found: found.length, added: added.length };
 });
 ipcMain.handle('set-setting', (_e, name, on) => {
-  if (!['autoOpen', 'gog', 'steam', 'more', 'luna'].includes(name)) return;
+  if (!['autoOpen', 'gog', 'steam', 'more', 'luna', 'toured'].includes(name)) return;
   saved[name] = Boolean(on);
   save();
   broadcast();
@@ -284,6 +286,7 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady().then(() => {
     app.setAppUserModelId(`local.${app.name.toLowerCase().replace(/[^a-z]+/g, '-')}`);
     loadSaved();
+    firstRun = !saved.toured && !process.argv.includes('--hidden');
     tray = new Tray(nativeImage.createFromPath(ICON).resize({ width: 16, height: 16 }));
     tray.setToolTip(app.name);
     tray.setContextMenu(Menu.buildFromTemplate([

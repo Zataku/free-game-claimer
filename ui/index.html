@@ -66,6 +66,9 @@
         <label class="row"><span><b>Open new games in browser</b><small>When a new free game starts, its store page opens by itself, once.</small></span><input type="checkbox" role="switch" id="auto-open"></label>
         <label class="row"><span><b>Start with Windows</b><small>Runs quietly by the clock so you don’t miss a game.</small></span><input type="checkbox" role="switch" id="autostart"></label>
       </div>
+      <div class="group spaced">
+        <div class="row"><span><b>How to use this app</b><small>A one-minute walkthrough of the main features.</small></span><button id="start-tour">Start walkthrough</button></div>
+      </div>
       <h2 class="group-title">Stores</h2>
       <div class="group">
         <div class="row"><span><b>Epic Games Store</b><small>Always on. Includes the calendar of past giveaways.</small></span></div>
@@ -102,8 +105,22 @@
     <button class="primary" id="im-go">Match games</button>
   </div>
 </dialog>
+<dialog id="tour" aria-labelledby="tour-title" aria-describedby="tour-text">
+  <div id="tour-spot"></div>
+  <div id="tour-card">
+    <h2 id="tour-title"></h2>
+    <p id="tour-text"></p>
+    <div class="actions">
+      <span id="tour-count"></span>
+      <button id="tour-skip">Skip</button>
+      <button id="tour-back">Back</button>
+      <button class="primary" id="tour-next">Next</button>
+    </div>
+  </div>
+</dialog>
 <script src="common.js"></script>
 <script src="calendar.js"></script>
 <script src="main-window.js"></script>
+<script src="tour.js"></script>
 </body>
 </html>

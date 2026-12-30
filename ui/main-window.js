@@ -81,20 +81,20 @@ function render(s) {
 }
 
 const VIEWS = ['now', 'calendar', 'settings'];
-VIEWS.forEach((name, i) => {
-  $(`tab-${name}`).onclick = () => {
-    if (!$(`view-${name}`).hidden) return;
-    $('pill').parentElement.className = `on-${i}`;
-    animate(() => {
-      for (const n of VIEWS) {
-        $(`view-${n}`).hidden = n !== name;
-        $(`tab-${n}`).toggleAttribute('aria-current', n === name);
-      }
-      $('view-title').textContent = $(`tab-${name}`).textContent;
-      document.querySelector('main').scrollTop = 0;
-    });
+function showView(name, animated = true) {
+  if (!$(`view-${name}`).hidden) return;
+  $('pill').parentElement.className = `on-${VIEWS.indexOf(name)}`;
+  const change = () => {
+    for (const n of VIEWS) {
+      $(`view-${n}`).hidden = n !== name;
+      $(`tab-${n}`).toggleAttribute('aria-current', n === name);
+    }
+    $('view-title').textContent = $(`tab-${name}`).textContent;
+    document.querySelector('main').scrollTop = 0;
   };
-});
+  if (animated) animate(change); else change();
+}
+for (const name of VIEWS) $(`tab-${name}`).onclick = () => showView(name);
 for (const action of ['close', 'minimize', 'zoom']) $(`win-${action}`).onclick = () => watcher.windowAction(action);
 const showFocus = () => document.body.classList.toggle('inactive', !document.hasFocus());
 addEventListener('focus', showFocus);
@@ -115,8 +115,18 @@ $('refresh').onclick = async () => {
   $('refresh').classList.remove('busy');
 };
 
-watcher.onState(render);
-watcher.getState().then(render);
+let offered = false;
+function update(s) {
+  render(s);
+  placeTour(); // a redraw can move what the walkthrough is pointing at
+  if (!offered && !s.settings.toured && (s.checkedAt || s.error)) {
+    offered = true;
+    setTimeout(startTour, 600);
+  }
+}
+watcher.onState(update);
+// tour.js loads after this file, so wait until everything is in place.
+addEventListener('DOMContentLoaded', () => watcher.getState().then(update));
 // Update only the countdown text, so keyboard focus is not lost.
 setInterval(() => {
   document.querySelectorAll('.game:not(.claimed) .left').forEach((node, i) => {
