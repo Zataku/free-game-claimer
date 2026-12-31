@@ -1,4 +1,4 @@
-// Builds single-file apps into release/. Usage: npm run build [-- share|personal]
+// Builds one-click installers into release/. Usage: npm run build [-- share|personal]
 // The two editions have different names, so Windows keeps their saved games apart.
 // Neither one contains anybody's games: those live in each person's own app data folder.
 const { build, Platform, Arch } = require('electron-builder');
@@ -14,7 +14,7 @@ async function main() {
   for (const [id, edition] of Object.entries(EDITIONS)) {
     if (only && only !== id) continue;
     await build({
-      targets: Platform.WINDOWS.createTarget('portable', Arch.x64),
+      targets: Platform.WINDOWS.createTarget('nsis', Arch.x64),
       publish: 'never',
       config: {
         appId: `local.${edition.name}`,
@@ -24,7 +24,16 @@ async function main() {
         files: ['src/**/*', 'package.json'],
         electronLanguages: ['en-US'],
         win: { icon: 'src/ui/icon.ico' },
-        portable: { artifactName: `${edition.productName}.exe` },
+        // Installed once, so the app doesn't have to unpack itself on every start.
+        nsis: {
+          oneClick: true,
+          perMachine: false,
+          createDesktopShortcut: true,
+          differentialPackage: false,
+          deleteAppDataOnUninstall: false,
+          include: 'scripts/installer.nsh',
+          artifactName: `${edition.productName} Setup.exe`,
+        },
       },
     });
   }

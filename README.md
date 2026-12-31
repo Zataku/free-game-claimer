@@ -5,7 +5,10 @@ and keeps a colour-coded calendar of giveaways. It opens the store page; you pla
 
 ### [⬇ Download for Windows](https://github.com/Zataku/free-game-claimer/releases/latest/download/Free-Game-Claimer.exe)
 
-One file, about 100 MB, nothing to install. Open it and the walkthrough shows you around.
+One file, about 100 MB. Open it once: it installs without asking anything, adds a desktop shortcut and starts the app.
+To update, quit the app and open the newer download; your saved games are kept. To remove it, use **Settings > Apps** in Windows.
+
+Coming from version 1.0.0? Right-click the yellow ticket and choose **Quit** first, then delete the old file afterwards.
 
 Windows may warn about an unknown publisher, because the app isn't signed with a paid certificate. If you trust this
 page, choose **More info**, then **Run anyway**.
@@ -48,7 +51,7 @@ Building needs Windows and Node.js 22 or later. If `npm start` says Electron is 
 | `src/history.js` | Calendar history and matching your order history to giveaways |
 | `src/stores/` | One file per source of free games |
 | `src/ui/` | The main window, pop-up, walkthrough and styles |
-| `scripts/build.js` | Builds the two single-file `.exe` editions |
+| `scripts/` | Builds the installers for the two editions |
 | `test/` | Automated tests, with a saved copy of a real feed |
 
 To add a store, write a file in `src/stores/` like `steam.js` and list it in `EXTRA_STORES` in `src/main.js`.

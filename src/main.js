@@ -17,11 +17,11 @@ const LUNA_PAGE = 'https://luna.amazon.com/claims/home';
 const ORDERS_PAGE = 'https://www.epicgames.com/account/transactions';
 const ICON = path.join(__dirname, 'ui', 'icon.png');
 const LOGIN_ITEM = app.isPackaged
-  ? { path: process.env.PORTABLE_EXECUTABLE_FILE || process.execPath, args: ['--hidden'] }
+  ? { path: process.execPath, args: ['--hidden'] }
   : { path: process.execPath, args: [`"${app.getAppPath()}"`, '--hidden'] };
 
-// Run from its folder, the app keeps saved games beside it. The single .exe unpacks to a
-// temporary place each time, so it uses the normal per-person Windows app folder instead.
+// Run from its folder, the app keeps saved games beside it. Once installed, it uses
+// the normal per-person Windows app folder, which updating and uninstalling leave alone.
 if (!app.isPackaged) app.setPath('userData', path.join(app.getAppPath(), 'data'));
 
 let firstRun = false; // the walkthrough introduces the first games, so they need no pop-up
